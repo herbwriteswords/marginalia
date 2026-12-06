@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="8" fill="#12100e"/>
+  <rect x="7.2" y="6.5" width="1.5" height="19" rx="0.75" fill="#e4b060"/>
+  <text x="18.6" y="22.4" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', serif" font-size="16" font-style="italic" fill="#f4efe8">M</text>
+</svg>
