@@ -4,6 +4,8 @@ A quiet place for the notes you make while you read. Think of a simpler, prettie
 
 **Open it:** [herbwriteswords.github.io/marginalia](https://herbwriteswords.github.io/marginalia/)
 
+The site is published by the GitHub Actions workflow on `main`. The first time, GitHub will not let the workflow turn Pages on by itself. In the repo, open **Settings → Pages → Build and deployment**, choose **GitHub Actions**, and save. Then open the **Actions** tab, pick **Deploy to GitHub Pages**, and run it again. After that, pushes to `main` publish on their own.
+
 It works in a phone browser and on a wide desktop screen. Your notes are saved on the device first, so it still works on a train with no signal. Signing in is optional.
 
 ## Add it to your iPhone
