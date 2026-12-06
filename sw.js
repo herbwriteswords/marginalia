@@ -1,4 +1,4 @@
-const CACHE = "marginalia-v1";
+const CACHE = "marginalia-v2";
 
 const ASSETS = [
   "./",

@@ -691,6 +691,12 @@ legend { font-weight: 550; margin-bottom: 8px; }
   outline-offset: 2px;
 }
 .form-error { color: var(--danger); }
+.form-note {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--gold) 18%, transparent);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
 .signed-in strong { font-weight: 650; }
 .theme-switch { display: flex; }
 .theme-switch button { flex: 1; }

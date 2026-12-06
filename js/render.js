@@ -404,17 +404,18 @@ function settingsPage(state) {
   } else if (sync.email) {
     account = `<p class="signed-in">Signed in as <strong>${e(sync.email)}</strong></p>
       <p>${e(syncStatusCopy(state))}</p>
-      ${sync.message ? `<p class="form-error">${e(sync.message)}</p>` : ""}
+      ${syncNote(sync)}
       <div class="button-row">
         <button type="button" class="btn primary" data-action="sync-now">Sync now</button>
         <button type="button" class="btn" data-action="sign-out">Sign out</button>
       </div>`;
   } else {
     account = `<p>Sign in to keep this shelf on your phone and your computer. Notes still save here if you’re offline.</p>
+      <p class="fine">A new account has to be confirmed. After you create one, check your email before the first password sign-in. An email link signs you in when you open it on this device.</p>
       <form id="auth-form" class="stack-form">
         <label>Email<input name="email" type="email" autocomplete="username" inputmode="email" required placeholder="you@example.com"></label>
-        <label>Password <span class="fine">optional, for email and password</span><input name="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label>
-        ${sync.message ? `<p class="form-error">${e(sync.message)}</p>` : ""}
+        <label>Password <span class="fine">for email and password. Leave it blank to use a link instead.</span><input name="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label>
+        ${syncNote(sync)}
         <div class="button-row">
           <button type="button" class="btn primary" data-action="magic-link">Email me a link</button>
           <button type="button" class="btn" data-action="password-sign-in">Sign in</button>
@@ -591,6 +592,12 @@ function syncLine(state) {
   if (state.sync.status === "error") return "Sync needs a look";
   if (state.sync.email) return "Synced";
   return "Sign-in available";
+}
+
+function syncNote(sync) {
+  if (!sync.message) return "";
+  const kind = sync.messageTone === "error" ? "form-error" : "form-note";
+  return `<p class="${kind}">${e(sync.message)}</p>`;
 }
 
 function syncStatusCopy(state) {
