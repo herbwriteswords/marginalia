@@ -26,6 +26,14 @@ test("a newer local edit is kept", () => {
   assert.equal(merged.record.title, "Local");
 });
 
+test("a publishable key turns sync on", () => {
+  globalThis.MARGINALIA_CONFIG = {
+    supabaseUrl: "https://projectref.supabase.co",
+    supabaseAnonKey: "sb_publishable_examplekeyvalue123456",
+  };
+  assert.equal(readConfig().configured, true);
+});
+
 test("empty config does not turn sync on", () => {
   globalThis.MARGINALIA_CONFIG = { supabaseUrl: "", supabaseAnonKey: "" };
   assert.equal(readConfig().configured, false);

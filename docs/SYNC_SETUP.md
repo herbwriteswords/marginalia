@@ -2,7 +2,7 @@
 
 Marginalia keeps every note on the phone or computer you’re using. Sync is optional. It uses a free [Supabase](https://supabase.com) project so the same shelf can show up on your iPhone and your Linux browser.
 
-You never put a private key in this app. The only key that goes in `config.js` is the **anon** key, which is designed to be public. Row rules in the database make sure each person only sees their own books.
+You never put a private key in this app. The only key that goes in `config.js` is the **publishable** key (`sb_publishable_…`), sometimes still labeled the anon key. It is designed to be public. Never paste a secret key or the service_role key. Row rules in the database make sure each person only sees their own books.
 
 ## 1. Create the project
 
@@ -39,7 +39,7 @@ Magic links work with the default email provider. For email-and-password sign-in
 
 1. Open **Project Settings → API** (sometimes labeled **Data API**).
 2. Copy the **Project URL**. It looks like `https://abcdefgh.supabase.co`.
-3. Copy the **anon public** key. It is a long string. Do not copy the **service_role** key. That one is private and must never go in the app, in git, or in a screenshot.
+3. Copy the **publishable** key (`sb_publishable_…`). Older projects call this the anon public key. Do not copy a secret key or the **service_role** key. Those are private and must never go in the app, in git, or in a screenshot.
 4. Edit `config.js` in the project:
 
 ```js

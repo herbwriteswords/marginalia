@@ -1,11 +1,9 @@
 // Marginalia sync settings.
 //
-// Leave both strings empty until you have a free Supabase project.
-// The app hides sign-in when they are empty, and your notes stay on this device.
-//
-// The anon key is meant to be public. Never paste the service_role key here.
+// The publishable key is meant to be public. Never paste a secret key
+// or the service_role key here.
 // Setup steps: docs/SYNC_SETUP.md
 window.MARGINALIA_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://pcoxiazoizovhyqvahkv.supabase.co",
+  supabaseAnonKey: "sb_publishable_d5ZgoAbSoukPSIDBJSk52g_xQ6N2r1Q",
 };

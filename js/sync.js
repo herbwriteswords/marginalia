@@ -124,7 +124,7 @@ export function mergeRecord(local, remote, toLocal) {
 export async function initSync() {
   const config = readConfig();
   if (!config.configured) return { configured: false };
-  const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.4");
+  const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.120.0");
   client = createClient(config.supabaseUrl, config.supabaseAnonKey, {
     auth: {
       persistSession: true,
@@ -157,12 +157,17 @@ export async function signInWithPassword(email, password) {
 }
 
 export async function signUpWithPassword(email, password) {
-  const { error } = await client.auth.signUp({
+  const { data, error } = await client.auth.signUp({
     email: email.trim(),
     password,
     options: { emailRedirectTo: redirectTo() },
   });
   if (error) throw new Error(friendlyAuth(error));
+  const identities = data?.user?.identities;
+  return {
+    needsConfirmation: !data?.session,
+    alreadyRegistered: Array.isArray(identities) && identities.length === 0,
+  };
 }
 
 export async function signOut() {
@@ -249,8 +254,13 @@ async function selectAll(table) {
 
 function friendlyAuth(error) {
   const message = error?.message || "Sign-in did not work.";
-  if (/invalid login/i.test(message)) return "That email or password did not match.";
-  if (/email not confirmed/i.test(message)) return "Check your email and confirm the address, then sign in.";
+  if (/invalid login/i.test(message)) {
+    return "That email or password did not match. If you just created the account, check your email to confirm it, then sign in.";
+  }
+  if (/email not confirmed/i.test(message)) return "Check your email to confirm this account, then sign in.";
+  if (/email address .* is invalid|email_address_invalid/i.test(message)) {
+    return "That email address doesn’t look usable. Check it and try again.";
+  }
   if (/password/i.test(message) && /least/i.test(message)) return "Use a password of at least 6 characters.";
   return message;
 }

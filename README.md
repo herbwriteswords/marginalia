@@ -41,9 +41,9 @@ Notes live in this browser even if you never sign in. Two devices don’t share 
 
 Sync uses a free [Supabase](https://supabase.com) account. When you are signed in, books, notes, and review progress copy both ways. If you edit offline, the change waits and uploads later. If the same note was edited in two places, the later edit wins.
 
-The sign-in form stays hidden until `config.js` has your project URL and anon key. Setup, in plain steps, is in [docs/SYNC_SETUP.md](docs/SYNC_SETUP.md).
+Sign-in uses the Supabase project in `config.js`. The key there is the public publishable key. Setup, in plain steps, is in [docs/SYNC_SETUP.md](docs/SYNC_SETUP.md).
 
-Never put the Supabase **service role** key in this project. The anon key is the public one, and the database rules only let you see your own rows.
+Never put a secret key or the Supabase **service role** key in this project. The database rules only let you see your own rows.
 
 ## On your computer
 
@@ -67,7 +67,7 @@ That runs the checks for notes, review scheduling, backups, and the graph. There
 | --- | --- |
 | `index.html`, `css/`, `js/` | The app |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Home-screen install and offline |
-| `config.js` | Where your Supabase URL and anon key go |
+| `config.js` | The Supabase URL and publishable key |
 | `supabase/schema.sql` | Tables and the “only my notes” rules |
 | `docs/SYNC_SETUP.md` | How to turn sync on |
 | `fonts/` | The typefaces, so reading works offline |

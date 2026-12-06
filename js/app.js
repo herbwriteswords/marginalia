@@ -66,6 +66,7 @@ const state = {
     status: "disabled",
     email: "",
     message: "",
+    messageTone: "info",
     lastAt: null,
   },
 };
@@ -1107,27 +1108,37 @@ async function authAction(kind) {
   try {
     if (kind === "magic") {
       await signInWithMagicLink(email);
-      toast("Check your email and open the link on this device.");
-      state.sync.message = "Check your email and open the link on this device.";
+      const message = "Check your email and open the link on this device. That signs you in.";
+      state.sync.message = message;
+      state.sync.messageTone = "info";
+      toast(message);
     } else if (kind === "sign-in") {
       if (password.length < 6) {
         toast("Enter the password for this account, or use an email link.");
         return;
       }
       await signInWithPassword(email, password);
+      state.sync.message = "";
       toast("Signed in");
     } else {
       if (password.length < 6) {
         toast("Use a password of at least 6 characters, or email yourself a link.");
         return;
       }
-      await signUpWithPassword(email, password);
-      toast("Account created. If email confirmation is on, check your inbox.");
-      state.sync.message = "If email confirmation is on, check your inbox, then sign in.";
+      const result = await signUpWithPassword(email, password);
+      const message = result.alreadyRegistered
+        ? "That email already has an account. Sign in, or email yourself a link. If you never confirmed it, check your inbox first."
+        : result.needsConfirmation
+          ? "Check your email to confirm this account. Open that message, then come back here and sign in."
+          : "";
+      state.sync.message = message;
+      state.sync.messageTone = "info";
+      toast(message || "Account created. You're signed in.");
     }
     render();
   } catch (error) {
     state.sync.message = error.message;
+    state.sync.messageTone = "error";
     toast(error.message);
     render();
   }
@@ -1155,6 +1166,7 @@ async function bootSync() {
   } catch {
     state.sync.status = "error";
     state.sync.message = "Sign-in is unavailable right now. Your notes stay on this device.";
+    state.sync.messageTone = "error";
     render();
   }
 }
@@ -1196,6 +1208,7 @@ async function runSync({ manual = false } = {}) {
     state.sync.message = /row-level|permission|jwt/i.test(error.message || "")
       ? "Sync was refused. Check that the SQL from the setup guide has been run."
       : error.message || "Sync didn’t finish.";
+    state.sync.messageTone = "error";
     if (manual) toast(state.sync.message);
   }
   render();
